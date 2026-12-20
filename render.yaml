@@ -1,0 +1,14 @@
+# Render Blueprint - lets you deploy with "New + > Blueprint" on render.com
+services:
+  - type: web
+    name: task-management-system
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false   # you paste your Atlas connection string in the Render dashboard
